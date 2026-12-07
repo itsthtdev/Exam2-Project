@@ -1,62 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grand Opening at Chaos Coffee</title>
-    <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css">
-    <script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
-    <style>
-        body {
-            font-family: 'Courier New', Courier, monospace;
-            background-color: #2b2118;
-            color: #f5ebe0;
-            max-width: 750px;
-            margin: 30px auto;
-            padding: 20px;
-            line-height: 1.6;
-        }
-        h1 {
-            color: #d4a373;
-            text-align: center;
-        }
-        #output {
-            background-color: #1e1610;
-            border: 2px solid #d4a373;
-            border-radius: 8px;
-            padding: 20px;
-            min-height: 250px;
-            white-space: pre-wrap;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mad Lib</title>
+  <script src="./mini-coi.js" scope="./"></script>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
 </head>
 <body>
-    <h1>Grand Opening at Chaos Coffee</h1>
-    <div id="output">Loading Python game... please wait 5-10 seconds.</div>
-
-    <script type="py">
-        import builtins
-        from pyscript import document, window
-
-        out = document.getElementById("output")
-        out.innerText = ""
-
-        def web_print(*args, **kwargs):
-            text = " ".join(str(a) for a in args)
-            out.innerText += text + "\n"
-
-        def web_input(prompt=""):
-            if prompt:
-                web_print(prompt)
-            ans = window.prompt(prompt)
-            if ans is None:
-                return ""
-            web_print("> " + ans)
-            return ans
-
-        builtins.print = web_print
-        builtins.input = web_input
-    </script>
-    <script type="py" src="./main.py"></script>
+  <script type="py" src="./main.py" config="./pyscript.toml" terminal worker></script>
 </body>
-</html>
