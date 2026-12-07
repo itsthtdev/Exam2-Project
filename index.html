@@ -8,27 +8,55 @@
     <script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Courier New', Courier, monospace;
             background-color: #2b2118;
             color: #f5ebe0;
-            max-width: 800px;
+            max-width: 750px;
             margin: 30px auto;
             padding: 20px;
+            line-height: 1.6;
         }
         h1 {
             color: #d4a373;
             text-align: center;
         }
-        p {
-            text-align: center;
-            color: #e6ccb2;
+        #output {
+            background-color: #1e1610;
+            border: 2px solid #d4a373;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 250px;
+            white-space: pre-wrap;
         }
     </style>
 </head>
 <body>
     <h1>Grand Opening at Chaos Coffee</h1>
-    <p>Click inside the box below, type your answer, and press Enter to play!</p>
+    <div id="output">Loading Python game... please wait 5-10 seconds.</div>
 
-    <script type="py" src="./main.py" terminal></script>
+    <script type="py">
+        import builtins
+        from pyscript import document, window
+
+        out = document.getElementById("output")
+        out.innerText = ""
+
+        def web_print(*args, **kwargs):
+            text = " ".join(str(a) for a in args)
+            out.innerText += text + "\n"
+
+        def web_input(prompt=""):
+            if prompt:
+                web_print(prompt)
+            ans = window.prompt(prompt)
+            if ans is None:
+                return ""
+            web_print("> " + ans)
+            return ans
+
+        builtins.print = web_print
+        builtins.input = web_input
+    </script>
+    <script type="py" src="./main.py"></script>
 </body>
 </html>
